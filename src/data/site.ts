@@ -137,3 +137,16 @@ export const contact = {
   phone: '+254 792 416 168',
   address: 'Diani, Kwale County, Kenya',
 };
+
+// HERI Black Soldier Fly Farm, Diani: map pin (from Betty's location pin, 4°19'26.4"S 39°32'56.1"E)
+// and the recorded virtual tour (Betty's Google Drive video; must stay shared as "anyone with the link").
+export const bsfFarm = {
+  lat: -4.324011,
+  lng: 39.5489043,
+  coordsLabel: '4°19′26.4″S 39°32′56.1″E',
+  mapEmbed: 'https://maps.google.com/maps?q=-4.324011,39.5489043&z=16&output=embed',
+  mapLink: 'https://www.google.com/maps/search/?api=1&query=-4.324011,39.5489043',
+  directions: 'https://www.google.com/maps/dir/?api=1&destination=-4.324011,39.5489043',
+  videoEmbed: 'https://drive.google.com/file/d/1iOgV1EFKh5e1DG08SPRgsG243lxV_zcw/preview',
+  videoLink: 'https://drive.google.com/file/d/1iOgV1EFKh5e1DG08SPRgsG243lxV_zcw/view',
+};

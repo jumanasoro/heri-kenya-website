@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { donateHref, externalLink } from '../../data/site';
+import { donateHref, externalLink, bsfFarm } from '../../data/site';
 
 export const getStaticPaths = (async () => {
   const projects = await getCollection('projects');
@@ -107,6 +107,53 @@ const others = (await getCollection('projects'))
           <a class="btn btn--primary" href={`/projects/${project.id}/tour/`}>
             Start the virtual tour
           </a>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    isBsf && (
+      <section class="section" aria-labelledby="farm-visit-title">
+        <div class="container">
+          <span class="eyebrow">See it and find it</span>
+          <h2 id="farm-visit-title" class="visit-title">Watch the farm tour, then come and visit</h2>
+          <div class="visit-grid">
+            <figure class="visit-card">
+              <div class="frame">
+                <iframe
+                  src={bsfFarm.videoEmbed}
+                  title="Recorded virtual tour of the HERI Black Soldier Fly Farm"
+                  loading="lazy"
+                  allow="autoplay; fullscreen"
+                  allowfullscreen
+                />
+              </div>
+              <figcaption>
+                <strong>Recorded virtual tour</strong>
+                <span>A live guided walk through the farm, recorded during one of our online tours.</span>
+                <a class="link-arrow" href={bsfFarm.videoLink} {...externalLink}>Open the video in Google Drive</a>
+              </figcaption>
+            </figure>
+            <figure class="visit-card">
+              <div class="frame">
+                <iframe
+                  src={bsfFarm.mapEmbed}
+                  title="Map showing the HERI Black Soldier Fly Farm in Diani"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                />
+              </div>
+              <figcaption>
+                <strong>Find the farm</strong>
+                <span>HERI Black Soldier Fly Farm, Diani, Kwale County · {bsfFarm.coordsLabel}</span>
+                <div class="btn-row">
+                  <a class="btn btn--primary" href={bsfFarm.directions} {...externalLink}>Get directions</a>
+                  <a class="btn btn--outline" href="/learning-eco-tours/">Book a visit</a>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </section>
     )
@@ -218,6 +265,56 @@ const others = (await getCollection('projects'))
 
   .tour-teaser .lead {
     margin: 0;
+  }
+
+  .visit-title {
+    margin: 8px 0 28px;
+    font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  }
+
+  .visit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .visit-card {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .visit-card .frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #0f172a;
+  }
+
+  .visit-card iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .visit-card figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .visit-card figcaption .btn-row {
+    margin-top: 8px;
+  }
+
+  @media (max-width: 860px) {
+    .visit-grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   .more-head {
