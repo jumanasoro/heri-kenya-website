@@ -3,6 +3,9 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Form from '../components/Form.astro';
 import { partners } from '../data/site';
+import { campaign, campaignHref } from '../data/giving-tuesday';
+
+const giving = new Date() < new Date(campaign.showUntil);
 import { Image } from 'astro:assets';
 import heroImage from '../assets/images/home/hotel-partners-organic-waste.jpg';
 
@@ -57,7 +60,10 @@ const steps = [
     imageAlt="Hotel kitchen staff and a chef hold a HERI 'Organic waste only' sign"
     crumbs={[{ label: 'CSR & Partnerships', href: '/partnerships-csr/' }]}
   >
-    <a class="btn btn--primary" href="#enquire">Start a conversation</a>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="#enquire">Start a conversation</a>
+      {giving && <a class="btn btn--outline" href={`${campaignHref}#partners`}>GivingTuesday offers</a>}
+    </div>
   </PageHero>
 
   <section class="section">

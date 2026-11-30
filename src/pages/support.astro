@@ -3,6 +3,9 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { givingMethods, giftImpact } from '../data/donate';
 import { contact, stats } from '../data/site';
+import { campaign, campaignHref } from '../data/giving-tuesday';
+
+const giving = new Date() < new Date(campaign.showUntil);
 import heroImage from '../assets/images/home/tree-planting.jpg';
 
 const pending = givingMethods.filter((m) => !m.details && !m.link);
@@ -26,6 +29,7 @@ if (pending.length > 0) {
     <div class="btn-row">
       <a class="btn btn--primary" href="#give">Ways to give</a>
       <a class="btn btn--outline" href="/partnerships-csr/">Corporate partnerships</a>
+      {giving && <a class="btn btn--outline" href={campaignHref}>GivingTuesday campaign</a>}
     </div>
   </PageHero>
 

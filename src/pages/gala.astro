@@ -5,6 +5,7 @@ import Form from '../components/Form.astro';
 import { gala, galaHref } from '../data/events';
 import { fundANeed, auctionLots, lastHeriHero } from '../data/gala-auction';
 import { donateHref, externalLink, contact } from '../data/site';
+import { campaignHref } from '../data/giving-tuesday';
 
 const tba = 'To be announced';
 const details = [
@@ -35,7 +36,7 @@ const ways = [
   },
   {
     title: 'Sponsor or match a level',
-    text: 'Companies can match gifts at a Fund-a-Need level or sponsor the gala, with thanks from our auctioneer on the night.',
+    text: 'Companies can match gifts at a Fund-a-Need level, sponsor the gala or join our GivingTuesday campaign, with thanks from our auctioneer on the night.',
   },
 ];
 ---
@@ -59,6 +60,7 @@ const ways = [
       <a class="btn btn--outline" href="#auction">Auction lots</a>
       <a class="btn btn--outline" href={`#${needsId}`}>Fund-a-Need</a>
       <a class="btn btn--outline" href={donateHref} {...externalLink}>Donate</a>
+      <a class="btn btn--outline" href={campaignHref}>GivingTuesday</a>
     </div>
   </PageHero>
 

@@ -3,6 +3,7 @@
 import { Image } from 'astro:assets';
 import { gala, galaHref } from '../data/events';
 import { donateHref, externalLink } from '../data/site';
+import { campaign, campaignHref } from '../data/giving-tuesday';
 
 const visible = new Date() < new Date(gala.showUntil);
 const date = new Date(gala.date);
@@ -28,6 +29,11 @@ const year = date.getUTCFullYear();
             <span class="eyebrow">Save the date · Annual fundraising gala</span>
             <h2 id="gala-title">{gala.title}</h2>
             <p class="tagline">{gala.tagline}</p>
+            {new Date() < new Date(campaign.showUntil) && (
+              <a class="campaign-chip" href={campaignHref}>
+                <span>GivingTuesday</span> {campaign.shortDates}: give, or partner with us as a company →
+              </a>
+            )}
             <p class="countdown" data-countdown={gala.date} hidden />
             <dl class="facts">
               <div>
@@ -215,5 +221,33 @@ const year = date.getUTCFullYear();
     .facts {
       grid-template-columns: 1fr;
     }
+  }
+
+  .campaign-chip {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 16px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.1);
+    color: var(--white);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .campaign-chip:hover {
+    background: rgb(255 255 255 / 0.18);
+  }
+
+  .campaign-chip span {
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--sun-400);
+    color: var(--navy-900);
+    font-size: 0.75rem;
+    font-weight: 800;
   }
 </style>

@@ -1,20 +1,33 @@
 ---
-// Slim banner above the header on every page, advertising the gala until it has passed.
+// Slim banner above the header on every page. During the GivingTuesday campaign it promotes
+// the campaign (which ends at the gala); otherwise it advertises the gala until it has passed.
 import { gala, galaHref } from '../data/events';
+import { campaign, campaignHref } from '../data/giving-tuesday';
 
 const visible = new Date() < new Date(gala.showUntil);
+const giving = new Date() < new Date(campaign.showUntil);
 ---
 
 {
   visible && (
     <div class="announce" data-announce data-until={gala.showUntil}>
-      <a href={galaHref}>
-        <span class="tag">Save the date</span>
-        <span class="text">
-          <strong>{gala.title}</strong> · {gala.dateLabel}
-        </span>
-        <span class="more">Find out more →</span>
-      </a>
+      {giving ? (
+        <a href={campaignHref}>
+          <span class="tag">GivingTuesday</span>
+          <span class="text">
+            <strong>{campaign.slogan}</strong> · {campaign.shortDates}, ending at our gala on 12 December
+          </span>
+          <span class="more">Give or partner with us →</span>
+        </a>
+      ) : (
+        <a href={galaHref}>
+          <span class="tag">Save the date</span>
+          <span class="text">
+            <strong>{gala.title}</strong> · {gala.dateLabel}
+          </span>
+          <span class="more">Find out more →</span>
+        </a>
+      )}
     </div>
   )
 }
