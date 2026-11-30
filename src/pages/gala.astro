@@ -17,7 +17,7 @@ const details = [
 
 
 const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
-// The Fund-a-Need section stays hidden unless the page is opened with this link (used in partner emails).
+// Partner emails link straight to the Fund-a-Need panel: /gala/#fund-a-need-2026
 const needsId = 'fund-a-need-2026';
 
 const ways = [
@@ -57,6 +57,7 @@ const ways = [
         Register
       </a>
       <a class="btn btn--outline" href="#auction">Auction lots</a>
+      <a class="btn btn--outline" href={`#${needsId}`}>Fund-a-Need</a>
       <a class="btn btn--outline" href={donateHref} {...externalLink}>Donate</a>
     </div>
   </PageHero>
@@ -103,67 +104,6 @@ const ways = [
     </div>
   </section>
 
-  <section class="section section--soft" id={needsId} hidden data-needs>
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Fund-a-Need 2026</span>
-        <h2>Choose what your gift makes possible</h2>
-        <p class="lead">
-          During the gala our auctioneer will invite gifts at each level below. Partners can give at a level, or match
-          the gifts our guests make up to an agreed amount.
-        </p>
-      </div>
-      <ul class="needs">
-        {
-          fundANeed.map((level) => (
-            <li>
-              <h3 class="amount">{usd(level.amount)}</h3>
-              <ul>
-                {level.options.map((o) => (
-                  <li>
-                    <strong>{o.title}</strong>
-                    {o.impact && <span>{o.impact}</span>}
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))
-        }
-      </ul>
-      <div class="btn-row center">
-        <a class="btn btn--primary" href="#rsvp">Match a level</a>
-        <a class="btn btn--outline" href={donateHref} {...externalLink}>Give now</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="auction">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Live auction</span>
-        <h2>The 2026 auction lots</h2>
-        <p class="lead">Bid live during the gala with Chad Carvey, The Principal Auctioneer.</p>
-      </div>
-      <ul class="lots">
-        {
-          auctionLots.map((lot) => (
-            <li>
-              <span class="lot-no">{lot.number}</span>
-              <h3>{lot.title}</h3>
-              <p>{lot.summary}</p>
-              {lot.note && <p class="lot-note">{lot.note}</p>}
-              <p class="donor">Donated by {lot.donor}</p>
-            </li>
-          ))
-        }
-      </ul>
-      <div class="hero-prize">
-        <h3>{lastHeriHero.title}</h3>
-        <p>{lastHeriHero.summary}</p>
-      </div>
-    </div>
-  </section>
-
   <section class="section section--soft">
     <div class="container">
       <div class="section-head">
@@ -180,6 +120,83 @@ const ways = [
           ))
         }
       </ul>
+    </div>
+  </section>
+
+  <section class="section showcase" aria-labelledby="showcase-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">On the night</span>
+        <h2 id="showcase-title">Bid on a lot, or fund a need</h2>
+        <p class="lead">Preview this year’s auction lots, and see exactly what each Fund-a-Need gift makes possible.</p>
+      </div>
+      <div class="showcase-grid">
+        <div id="auction" class="lots-col">
+          <h3 class="col-title">Preview our auction lots</h3>
+          <p class="col-lead">Bid live with Chad Carvey, The Principal Auctioneer.</p>
+          <ol class="lots">
+            {
+              auctionLots.map((lot) => (
+                <li>
+                  <span class="lot-no">{lot.number.replace('Lot ', '#')}</span>
+                  <div>
+                    <h4>{lot.title}</h4>
+                    <p>{lot.summary}</p>
+                    {lot.note && <p class="lot-note">{lot.note}</p>}
+                    <p class="donor">Donated by {lot.donor}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+          <div class="hero-prize">
+            <span class="prize-tag">Closing game</span>
+            <h4>{lastHeriHero.title}</h4>
+            <p>{lastHeriHero.summary}</p>
+          </div>
+        </div>
+
+        <aside id={needsId} class="needs-col" aria-labelledby="needs-title" data-needs>
+          <span class="eyebrow">Fund-a-Need 2026</span>
+          <h3 id="needs-title" class="col-title">What your gift makes possible</h3>
+          <p class="col-lead">Choose an amount. Companies can also match our guests’ gifts at any level.</p>
+          <div class="tabs" role="tablist" aria-label="Gift amounts">
+            {
+              fundANeed.map((level, i) => (
+                <button
+                  type="button"
+                  role="tab"
+                  id={`tab-${level.amount}`}
+                  aria-controls={`need-${level.amount}`}
+                  aria-selected={i === 0 ? 'true' : 'false'}
+                  data-tab
+                >
+                  {usd(level.amount)}
+                </button>
+              ))
+            }
+          </div>
+          {
+            fundANeed.map((level) => (
+              <div class="panel-need" role="tabpanel" id={`need-${level.amount}`} aria-labelledby={`tab-${level.amount}`} data-panel>
+                <p class="panel-amount">{usd(level.amount)} can fund</p>
+                <ul>
+                  {level.options.map((o) => (
+                    <li>
+                      <strong>{o.title}</strong>
+                      {o.impact && <span>{o.impact}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+          <div class="btn-row">
+            <a class="btn btn--light" href={donateHref} {...externalLink}>Give now</a>
+            <a class="btn btn--ghost-light" href="#rsvp">Match a level</a>
+          </div>
+        </aside>
+      </div>
     </div>
   </section>
 
@@ -229,16 +246,30 @@ const ways = [
 </Base>
 
 <script>
-  // Show Fund-a-Need only to visitors who arrive with the partner link (…/gala/#fund-a-need-2026).
-  const showNeeds = () => {
-    const el = document.querySelector<HTMLElement>('[data-needs]');
-    if (el && location.hash === `#${el.id}`) {
-      el.hidden = false;
-      el.scrollIntoView();
-    }
-  };
-  showNeeds();
-  window.addEventListener('hashchange', showNeeds);
+  // Fund-a-Need amount tabs: show one amount at a time. Without JavaScript every amount is shown.
+  document.querySelectorAll<HTMLElement>('[data-needs]').forEach((box) => {
+    const tabs = [...box.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+    const panels = [...box.querySelectorAll<HTMLElement>('[data-panel]')];
+    const select = (i: number) => {
+      tabs.forEach((t, j) => {
+        t.setAttribute('aria-selected', String(i === j));
+        t.tabIndex = i === j ? 0 : -1;
+      });
+      panels.forEach((p, j) => (p.hidden = i !== j));
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', (e) => {
+        const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!step) return;
+        const next = (i + step + tabs.length) % tabs.length;
+        select(next);
+        tabs[next].focus();
+      });
+    });
+    box.classList.add('js');
+    select(0);
+  });
 </script>
 
 <style>
@@ -343,30 +374,24 @@ const ways = [
     font-weight: 800;
   }
 
-  .needs {
+  .showcase-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    grid-template-columns: 1.15fr 1fr;
+    gap: clamp(24px, 4vw, 48px);
+    align-items: start;
   }
 
-  .needs > li {
-    padding: 24px;
-    border-radius: var(--radius);
-    background: var(--white);
-    border-top: 5px solid var(--sun-400);
+  .col-title {
+    font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+    margin-bottom: 4px;
   }
 
-  .needs .amount {
-    font-family: inherit;
-    font-size: 1.6rem;
-    color: var(--brand-strong);
-    margin-bottom: 12px;
+  .col-lead {
+    color: var(--text-muted);
+    margin: 0 0 20px;
   }
 
-  .needs ul {
+  .lots {
     margin: 0;
     padding: 0;
     list-style: none;
@@ -374,54 +399,50 @@ const ways = [
     gap: 12px;
   }
 
-  .needs ul strong {
-    display: block;
-    font-size: 0.98rem;
-  }
-
-  .needs ul span {
-    display: block;
-    color: var(--text-muted);
-    font-size: 0.9rem;
-  }
-
-  .center {
-    justify-content: center;
-    margin-top: 32px;
-  }
-
-  .lots {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
   .lots li {
-    display: flex;
-    flex-direction: column;
-    padding: 24px;
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 16px;
+    padding: 18px;
     border-radius: var(--radius);
     background: var(--surface-soft);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .lots li:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
   }
 
   .lot-no {
-    font-size: 0.8rem;
+    display: grid;
+    place-items: center;
+    height: 64px;
+    border-radius: var(--radius-sm);
+    background: var(--brand);
+    color: var(--white);
+    font-family: var(--font-heading);
     font-weight: 800;
-    color: var(--brand-strong);
-    margin-bottom: 6px;
+    font-size: 1.1rem;
+    text-align: center;
+    line-height: 1.1;
   }
 
-  .lots h3 {
-    font-size: 1.1rem;
+  .lots li:first-child .lot-no {
+    background: var(--sun-400);
+    color: var(--navy-900);
+    font-size: 0.75rem;
+  }
+
+  .lots h4 {
+    margin: 0 0 4px;
+    font-size: 1.02rem;
   }
 
   .lots p {
-    margin: 0 0 8px;
+    margin: 0 0 4px;
     color: var(--text-muted);
-    font-size: 0.95rem;
+    font-size: 0.93rem;
   }
 
   .lots .lot-note {
@@ -430,26 +451,125 @@ const ways = [
   }
 
   .lots .donor {
-    margin-top: auto;
-    padding-top: 8px;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-style: italic;
   }
 
   .hero-prize {
-    margin-top: 28px;
-    padding: clamp(24px, 4vw, 36px);
-    border-radius: var(--radius-lg);
-    background: var(--navy-900);
-    color: var(--white);
+    margin-top: 16px;
+    padding: 20px;
+    border-radius: var(--radius);
+    border: 2px dashed var(--brand);
   }
 
-  .hero-prize h3 {
-    color: var(--sun-400);
+  .prize-tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--sun-400);
+    font-size: 0.75rem;
+    font-weight: 800;
+  }
+
+  .hero-prize h4 {
+    margin: 8px 0 4px;
   }
 
   .hero-prize p {
     margin: 0;
+    color: var(--text-muted);
+    font-size: 0.93rem;
+  }
+
+  .needs-col {
+    position: sticky;
+    top: 100px;
+    padding: clamp(24px, 3.5vw, 36px);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(160deg, var(--navy-900), var(--green-800));
+    color: var(--white);
+    box-shadow: var(--shadow-lg);
+    scroll-margin-top: 100px;
+  }
+
+  .needs-col .eyebrow {
+    color: var(--sun-400);
+  }
+
+  .needs-col .col-title {
+    color: var(--white);
+  }
+
+  .needs-col .col-lead {
+    color: rgb(255 255 255 / 0.8);
+  }
+
+  .tabs {
+    display: none;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .needs-col.js .tabs {
+    display: flex;
+  }
+
+  .tabs button {
+    padding: 8px 14px;
+    border: 1px solid rgb(255 255 255 / 0.35);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--white);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .tabs button:hover {
+    border-color: var(--sun-400);
+  }
+
+  .tabs button[aria-selected='true'] {
+    background: var(--sun-400);
+    border-color: var(--sun-400);
+    color: var(--navy-900);
+  }
+
+  .panel-need {
+    margin-bottom: 20px;
+  }
+
+  .panel-amount {
+    margin: 0 0 10px;
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--sun-400);
+  }
+
+  .panel-need ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+
+  .panel-need li {
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    background: rgb(255 255 255 / 0.08);
+  }
+
+  .panel-need strong {
+    display: block;
+  }
+
+  .panel-need span {
+    display: block;
+    font-size: 0.9rem;
+    color: rgb(255 255 255 / 0.78);
   }
 
   .ways {
@@ -490,9 +610,12 @@ const ways = [
       grid-template-columns: 1fr;
     }
 
-    .needs,
-    .lots {
-      grid-template-columns: 1fr 1fr;
+    .showcase-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .needs-col {
+      position: static;
     }
 
     .ways {
@@ -501,10 +624,16 @@ const ways = [
   }
 
   @media (max-width: 639px) {
-    .ways,
-    .needs,
-    .lots {
+    .ways {
       grid-template-columns: 1fr;
+    }
+
+    .lots li {
+      grid-template-columns: 48px 1fr;
+    }
+
+    .lot-no {
+      height: 48px;
     }
 
     .details div {
