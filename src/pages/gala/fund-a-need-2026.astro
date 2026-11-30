@@ -1,0 +1,129 @@
+---
+// Unlisted page: shared by link in partner emails only. Not in the menu, the sitemap or search results.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { gala, galaHref } from '../../data/events';
+import { fundANeed } from '../../data/gala-auction';
+import { donateHref, externalLink, contact } from '../../data/site';
+
+const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+const matchSubject = encodeURIComponent(`${gala.title}: matching a Fund-a-Need level`);
+---
+
+<Base
+  title="Fund-a-Need 2026"
+  description="HERI-Kenya Fund-a-Need priorities for the 2026 gala."
+  unlisted
+>
+  <PageHero
+    eyebrow="HERI@5 gala · Fund-a-Need 2026"
+    title="Choose what your gift makes possible"
+    lead={`At our gala on ${gala.dateLabel}, our auctioneer will invite gifts at each level below. Partners can give at a level, or match the gifts our guests make up to an agreed amount.`}
+    image={gala.image}
+    imageAlt={gala.imageAlt}
+    crumbs={[{ label: 'Gala', href: galaHref }, { label: 'Fund-a-Need', href: `${galaHref}fund-a-need-2026/` }]}
+  >
+    <div class="btn-row">
+      <a class="btn btn--primary" href={`mailto:${contact.email}?subject=${matchSubject}`}>Match a level</a>
+      <a class="btn btn--outline" href={donateHref} {...externalLink}>Give now</a>
+    </div>
+  </PageHero>
+
+  <section class="section section--soft">
+    <div class="container">
+      <ul class="needs">
+        {
+          fundANeed.map((level) => (
+            <li>
+              <h2 class="amount">{usd(level.amount)}</h2>
+              <ul>
+                {level.options.map((o) => (
+                  <li>
+                    <strong>{o.title}</strong>
+                    {o.impact && <span>{o.impact}</span>}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="btn-row center">
+        <a class="btn btn--primary" href={`mailto:${contact.email}?subject=${matchSubject}`}>Match a level</a>
+        <a class="btn btn--outline" href={donateHref} {...externalLink}>Give now</a>
+        <a class="btn btn--outline" href={galaHref}>Gala details and auction lots</a>
+      </div>
+      <p class="note">
+        Questions? Email <a href={`mailto:${contact.email}?subject=${matchSubject}`}>{contact.email}</a>{' '}
+        or call {contact.phone}.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .needs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .needs > li {
+    padding: 24px;
+    border-radius: var(--radius);
+    background: var(--white);
+    border-top: 5px solid var(--sun-400);
+  }
+
+  .needs .amount {
+    font-family: inherit;
+    font-size: 1.6rem;
+    color: var(--brand-strong);
+    margin-bottom: 12px;
+  }
+
+  .needs ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 12px;
+  }
+
+  .needs ul strong {
+    display: block;
+    font-size: 0.98rem;
+  }
+
+  .needs ul span {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .center {
+    justify-content: center;
+    margin-top: 32px;
+  }
+
+  .note {
+    text-align: center;
+    color: var(--text-muted);
+    margin-top: 16px;
+  }
+
+  @media (max-width: 1023px) {
+    .needs {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .needs {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
