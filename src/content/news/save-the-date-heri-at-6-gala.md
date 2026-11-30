@@ -1,15 +1,15 @@
 ---
-title: 'Save the date: HERI@6 Annual Fundraising Gala, 12 December'
+title: 'Save the date: HERI@5 Annual Fundraising Gala, 12 December'
 date: 2026-10-22
-summary: 'Join us on Saturday, 12 December 2026 to celebrate six years of HERI-Kenya and help raise funds for the years ahead.'
+summary: 'Join us on Saturday, 12 December 2026 to celebrate five years of HERI-Kenya and help raise funds for the years ahead.'
 category: Event
 cover: ../../assets/images/media/research-team-microscope.webp
 coverAlt: HERI-Kenya researchers and students examine samples under a microscope
 ---
 
-HERI-Kenya marks six years of work this year, and we are celebrating with our **annual fundraising gala on Saturday, 12 December 2026**.
+HERI-Kenya marks five years of work this year, and we are celebrating with our **annual fundraising gala on Saturday, 12 December 2026**.
 
-The evening brings together the communities we serve, our partners, supporters, board and members to celebrate six years of science-driven work for healthier environments and communities on Kenya's coast.
+The evening brings together the communities we serve, our partners, supporters, board and members to celebrate five years of science-driven work for healthier environments and communities on Kenya's coast.
 
 Funds raised will help us:
 

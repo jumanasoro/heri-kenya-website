@@ -44,11 +44,11 @@ const year = date.getUTCFullYear();
               </div>
             </dl>
             <div class="btn-row">
-              <a class="btn btn--primary" href={`${galaHref}#rsvp`}>
-                Reserve your seat
+              <a class="btn btn--primary" href={gala.ticketLink ?? `${galaHref}#rsvp`} {...(gala.ticketLink ? externalLink : {})}>
+                Register
               </a>
               <a class="btn btn--ghost-light" href={galaHref}>
-                Gala details
+                Auction and Fund-a-Need
               </a>
               <a class="link-light" href={donateHref} {...externalLink}>
                 Can’t attend? Donate →
