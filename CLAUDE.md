@@ -33,4 +33,5 @@ deploys go through GitHub (private repo jumanasoro/heri-kenya-website; Hostinger
 4. Verify with curl (page returns 200 and contains real page text).
 
 Test site: https://lightyellow-tiger-876537.hostingersite.com (`deploy-test`, hidden from search engines).
-heri-kenya.org is still the old WordPress site; switching it over is a separate, confirmed step.
+heri-kenya.org runs this site (`deploy-live`); WordPress now lives at cms.heri-kenya.org. Publishing live is a
+confirmed step. Gala Fund-a-Need link for partner emails: https://heri-kenya.org/gala/#fund-a-need-2026.
