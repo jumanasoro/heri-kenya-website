@@ -19,7 +19,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       // Pages that shouldn't appear in search results.
-      filter: (page) => !/\/(thank-you|404|gala\/fund-a-need-2026)\/?$/.test(page),
+      filter: (page) => !/\/(thank-you|404)\/?$/.test(page),
     }),
   ],
 });
